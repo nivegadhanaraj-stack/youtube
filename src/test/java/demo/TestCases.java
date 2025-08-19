@@ -78,7 +78,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         System.out.println("About page message:\n" + aboutMessage1);
 
-         WebElement messageElement2 = driver.findElement(By.xpath("(//section[@class='ytabout__content']//p)[1]"));
+         WebElement messageElement2 = driver.findElement(By.xpath("(//section[@class='ytabout__content']//p)[2]"));
         String aboutMessage2 = Wrappers.getElementText(messageElement2);
         System.out.println("About page message:\n" + aboutMessage2);
 
@@ -164,7 +164,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
                 actions.sendKeys(Keys.PAGE_DOWN).perform();
 
-                Thread.sleep(5000);
+                Thread.sleep(8000);
 
                 WebElement firstblock= driver.findElement( By.xpath("(//div[@id='rich-shelf-header-container'])[1]"));
                 actions.moveToElement(firstblock).perform();
