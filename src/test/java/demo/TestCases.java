@@ -161,11 +161,11 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
                 WebElement body = driver.findElement(By.tagName("body"));
                 actions.moveToElement(body).click().perform();
                 // ((JavascriptExecutor) driver).executeScript("document.body.click();");
-                Thread.sleep(5000);
+                Thread.sleep(7000);
 
-                WebElement firstSection = driver.findElement( By.xpath("(//div[@id='contents-container']//div[@class='style-scope ytd-rich-shelf-renderer'])[1]"));
-                actions.moveToElement(firstSection).perform();
-                Thread.sleep(5000);
+                WebElement firstSection = driver.findElement(By.xpath("(//div[@id='contents-container']//div[@class='style-scope ytd-rich-shelf-renderer'])[1]"));
+                actions.moveToElement(firstSection).click().perform();
+                    Thread.sleep(5000);
                 System.out.println("second step done");
                 List<WebElement> playlists = firstSection.findElements(By.xpath(".//ytd-rich-item-renderer"));
                 System.out.println("PLAYLIST LIST"+ playlists);
