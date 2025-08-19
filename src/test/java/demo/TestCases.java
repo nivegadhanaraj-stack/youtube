@@ -145,13 +145,13 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
         }
 
         @Test(priority=3)
-        public void testCase03() throws InterruptedException{
-
-                SoftAssert sa = new SoftAssert();
-
-                 driver.get("https://www.youtube.com");
-                 driver.navigate().refresh();
+        public void testCase03() throws InterruptedException{     
+                driver.manage().deleteAllCookies();   // clear session
+                driver.get("https://www.youtube.com"); // reload home
+                driver.navigate().refresh();           // ensure fresh DOM
+                Thread.sleep(3000);
                  
+                 SoftAssert sa = new SoftAssert();
                 // SoftAssert softAssert = new SoftAssert();
                 WebElement sidebar3 = driver.findElement(By.xpath("(//button[@id='button'])[2]"));
                 Wrappers.clickElementUsingJS(sidebar3);
@@ -160,7 +160,11 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
                 WebElement musicTab = driver.findElement( By.xpath("//yt-formatted-string[text()='Music']"));
                 Wrappers.clickElementUsingJS(musicTab);
                 System.out.println("clicked on music tab");
-                Thread.sleep(7000);
+                Thread.sleep(5000);
+
+                actions.sendKeys(Keys.PAGE_DOWN).perform();
+
+                Thread.sleep(5000);
 
                 WebElement firstblock= driver.findElement( By.xpath("(//div[@id='rich-shelf-header-container'])[1]"));
                 actions.moveToElement(firstblock).perform();
@@ -170,7 +174,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
                 // actions.moveToElement(body).click().perform();
                 // Thread.sleep(7000);
 
-                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(25));
                 WebElement firstSection = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@id='contents-container']//div[@class='style-scope ytd-rich-shelf-renderer'])[1]")));
 
                 actions.moveToElement(firstSection).perform();
@@ -331,7 +335,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         
 
-        @BeforeMethod
+        @BeforeTest
         public void startBrowser() {
                 System.setProperty("java.util.logging.config.file", "logging.properties");
 
@@ -358,7 +362,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         }
 
-        @AfterMethod
+        @AfterTest
         public void endTest() {
                 driver.close();
                 driver.quit();
