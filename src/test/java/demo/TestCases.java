@@ -74,13 +74,17 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
         Thread.sleep(10000);
 
         WebElement messageElement1 = driver.findElement(By.xpath("(//section[@class='ytabout__content']//p)[1]"));
-        String aboutMessage1 = Wrappers.getElementText(messageElement1);
+        String aboutMessage1 = messageElement1.getText().trim();
 
         System.out.println("About page message:\n" + aboutMessage1);
 
-         WebElement messageElement2 = driver.findElement(By.xpath("(//section[@class='ytabout__content']//p)[2]"));
-        String aboutMessage2 = Wrappers.getElementText(messageElement2);
-        System.out.println("About page message:\n" + aboutMessage2);
+        softAssert.assertTrue(aboutMessage1.contains("Our mission is to give everyone a voice and show them the world."), "About message 1 does not contain expected text!");
+
+        // WebElement messageElement2 = driver.findElement(By.xpath("(//section[@class='ytabout__content']//p)[2]"));
+        // String aboutMessage2 = Wrappers.getElementText(messageElement2);
+        // System.out.println("About page message:\n" + aboutMessage2);
+
+        // softAssert.assertTrue(aboutMessage2.contains("We believe that everyone deserves to have a voice, and that the world is a better place when we listen, share and build community through our stories"),  "About message 2 does not contain expected text!");
 
         }
 
