@@ -86,10 +86,10 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         @Test(priority=2)
         public void testCase02() throws InterruptedException{
-               // driver.get("https://www.youtube.com");
+                driver.get("https://www.youtube.com");
               
                 Thread.sleep(5000);
-               driver.navigate().back();
+              // driver.navigate().back();
 
         WebElement sidebar = driver.findElement(By.xpath("(//button[@id='button'])[2]"));
         Wrappers.clickElementUsingJS(sidebar);
@@ -147,25 +147,34 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
         @Test(priority=3)
         public void testCase03() throws InterruptedException{
 
+                SoftAssert sa = new SoftAssert();
+
                  driver.get("https://www.youtube.com");
+                 driver.navigate().refresh();
+                 
                 // SoftAssert softAssert = new SoftAssert();
-                WebElement sidebar = driver.findElement(By.xpath("(//button[@id='button'])[2]"));
-                Wrappers.clickElementUsingJS(sidebar);
+                WebElement sidebar3 = driver.findElement(By.xpath("(//button[@id='button'])[2]"));
+                Wrappers.clickElementUsingJS(sidebar3);
                 Thread.sleep(5000);
                
                 WebElement musicTab = driver.findElement( By.xpath("//yt-formatted-string[text()='Music']"));
                 Wrappers.clickElementUsingJS(musicTab);
-                System.out.println("first step done");
+                System.out.println("clicked on music tab");
                 Thread.sleep(7000);
 
-                WebElement body = driver.findElement(By.tagName("body"));
-                actions.moveToElement(body).click().perform();
-                // ((JavascriptExecutor) driver).executeScript("document.body.click();");
-                Thread.sleep(7000);
+                WebElement firstblock= driver.findElement( By.xpath("(//div[@id='rich-shelf-header-container'])[1]"));
+                actions.moveToElement(firstblock).perform();
 
-                WebElement firstSection = driver.findElement(By.xpath("(//div[@id='contents-container']//div[@class='style-scope ytd-rich-shelf-renderer'])[1]"));
-                actions.moveToElement(firstSection).click().perform();
-                    Thread.sleep(5000);
+
+                // WebElement body = driver.findElement(By.tagName("body"));
+                // actions.moveToElement(body).click().perform();
+                // Thread.sleep(7000);
+
+                WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+                WebElement firstSection = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[@id='contents-container']//div[@class='style-scope ytd-rich-shelf-renderer'])[1]")));
+
+                actions.moveToElement(firstSection).perform();
+                Thread.sleep(5000);
                 System.out.println("second step done");
                 List<WebElement> playlists = firstSection.findElements(By.xpath(".//ytd-rich-item-renderer"));
                 System.out.println("PLAYLIST LIST"+ playlists);
@@ -194,10 +203,10 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
                 if (trackCount > 50) {
                 System.out.println("Playlist has more than 50 songs: " + trackCount);
                 } else {
-                softAssert.assertTrue(trackCount <= 50, "Track count is greater than 50");
+                sa.assertTrue(trackCount <= 50, "Track count is greater than 50");
                 }
                  System.out.println("fifth step done"); 
-                softAssert.assertAll();
+                sa.assertAll();
         }       
         }
            @Test(priority=4)
@@ -322,7 +331,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         
 
-        @BeforeTest
+        @BeforeMethod
         public void startBrowser() {
                 System.setProperty("java.util.logging.config.file", "logging.properties");
 
@@ -349,7 +358,7 @@ public class TestCases extends ExcelDataProvider{ // Lets us read the data
 
         }
 
-        @AfterTest
+        @AfterMethod
         public void endTest() {
                 driver.close();
                 driver.quit();
